@@ -1,2 +1,5 @@
-import f from'fs'
-let[g]=f.globSync('/input/*');f.writeFileSync('/output/'+g.slice(7,-2)+'out',`${f.readFileSync(g)}`.replace(/^.*\n|(.)\1*/g,(m,c)=>c?m.length+c:''))
+import { readdirSync as r, readFileSync as f, writeFileSync as w } from "node:fs";
+const name=r("/input")[0];
+w("/output/" + name.replace(/\..*$/, ".out"),
+  f("/input/" + name, "utf8").replace(/^\d+\n|(.)\1*/g,
+    (run,letter)=>letter?run.length+letter:""));
